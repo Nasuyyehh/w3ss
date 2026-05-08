@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fare Estimator</title>
+
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+
+</head>
+
+<body>
+
+<section class="content">
+
+  <div class="box">
+    <h2>Fare Calculator</h2>
+
+    <input id="from" placeholder="From (e.g. Marikina)">
+    <input id="to" placeholder="To (e.g. Cubao)">
+
+    <select id="vehicle">
+      <option value="jeepney">Jeepney</option>
+      <option value="bus">Bus</option>
+      <option value="train">Train</option>
+    </select>
+
+    <label style="display:flex;align-items:center;gap:8px;margin:10px 0;color:#94a3b8;">
+      <input type="checkbox" id="student">
+      Student Discount
+    </label>
+
+    <button onclick="calculateFare()">Calculate Fare</button>
+
+    <p id="fareResult"></p>
+  </div>
+
+  <div class="box">
+    <h2>Fare Guide</h2>
+
+    <p>🚌 Jeepney: ₱12 base + ₱1.80/km</p>
+    <p>🚍 Bus: ₱15 base + ₱2.50/km</p>
+    <p>🚆 Train: Fixed ₱20–₱30</p>
+
+    <p style="margin-top:10px;color:#38bdf8;">
+      Student discount: 20% off
+    </p>
+  </div>
+
+</section>
+
+</body>
+</html>

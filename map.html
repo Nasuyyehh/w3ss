@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transit Map</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<style>
+body{
+  margin:0;
+  font-family: Inter, sans-serif;
+  background:#0b1220;
+  color:#e2e8f0;
+}
+
+header{
+  padding:20px;
+  text-align:center;
+  background:rgba(15,23,42,0.8);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.search-bar{
+  display:flex;
+  justify-content:center;
+  padding:15px;
+}
+
+.search-bar input{
+  width:60%;
+  padding:12px 15px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  background:#111827;
+  color:#fff;
+}
+
+.container{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:15px;
+  padding:15px;
+}
+
+.box{
+  background:rgba(17,24,39,0.7);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:15px;
+  padding:15px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+#map{
+  height:500px;
+  border-radius:15px;
+}
+
+.stop{
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  background:#111827;
+  transition:0.2s;
+}
+
+.stop:hover{
+  background:#1f2937;
+  transform:translateX(5px);
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  opacity:0.6;
+  font-size:14px;
+}
+
+@media(max-width:900px){
+  .container{
+    grid-template-columns:1fr;
+  }
+  .search-bar input{
+    width:90%;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Transit Map System</h1>
+</header>
+
+<div class="search-bar">
+  <input type="text" placeholder="Search route, stop, or destination...">
+</div>
+
+<section class="container">
+
+  <div class="box">
+    <h2>Interactive Map</h2>
+    <div id="map"></div>
+  </div>
+
+  <div class="box">
+    <h2>Nearby Stops</h2>
+
+    <div class="stop">🚌 Bus Stop A - Main Road</div>
+    <div class="stop">🚆 Train Station B - City Center</div>
+    <div class="stop">🚐 Jeepney Terminal C - Junction</div>
+    <div class="stop">🚏 Stop D - Mall Area</div>
+
+  </div>
+
+</section>
+
+<footer>
+  Navigate smarter • Real-time transit view
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const map = L.map('map').setView([14.6507, 121.1029], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+L.marker([14.6507, 121.1029]).addTo(map)
+  .bindPopup("Main Transit Hub");
+
+L.marker([14.6600, 121.1000]).addTo(map)
+  .bindPopup("Bus Stop A");
+
+L.marker([14.6400, 121.1050]).addTo(map)
+  .bindPopup("Jeepney Terminal C");
+</script>
+
+</body>
+</html>

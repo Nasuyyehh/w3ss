@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TransitEase Route Planner</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>TransitEase</h1>
+  </header>
+
+  <section class="route-container">
+
+    <div class="route-card">
+
+      <h2>Plan Your Route</h2>
+
+      <input type="text" id="start" placeholder="Starting Location">
+
+      <input type="text" id="destination" placeholder="Destination">
+
+      <select id="transport">
+        <option>Jeepney</option>
+        <option>Bus</option>
+        <option>MRT/LRT</option>
+        <option>Walk</option>
+      </select>
+
+      <button onclick="findRoute()">Find Route</button>
+
+    </div>
+
+
+    <div class="result-card">
+
+      <h2>Route Details</h2>
+
+      <div class="info-box">
+        <h3>Recommended Route</h3>
+        <p id="routeText">Waiting for input...</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Traffic Indicator</h3>
+
+        <div class="traffic-status moderate" id="trafficStatus">
+          Moderate Traffic
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>Night Safety Route</h3>
+
+        <p id="safetyText">
+          Safer route suggestions will appear here.
+        </p>
+      </div>
+
+      <div class="buttons">
+        <button onclick="saveRoute()">Save Route</button>
+
+        <button onclick="printRoute()">Print Route</button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <script>
+
+    function findRoute() {
+
+      const start = document.getElementById('start').value;
+      const destination = document.getElementById('destination').value;
+      const transport = document.getElementById('transport').value;
+
+      const routeText = document.getElementById('routeText');
+      const trafficStatus = document.getElementById('trafficStatus');
+      const safetyText = document.getElementById('safetyText');
+
+
+      if (start === '' || destination === '') {
+        alert('Please complete all fields.');
+        return;
+      }
+
+
+      routeText.innerHTML = `
+        From <strong>${start}</strong> to 
+        <strong>${destination}</strong><br><br>
+
+        Recommended Transportation: 
+        <strong>${transport}</strong><br>
+
+        Estimated Travel Time: 
+        <strong>35 Minutes</strong>
+      `;
+
+
+      const trafficLevels = [
+        {
+          text: 'Light Traffic',
+          className: 'light'
+        },
+        {
+          text: 'Moderate Traffic',
+          className: 'moderate'
+        },
+        {
+          text: 'Heavy Traffic',
+          className: 'heavy'
+        }
+      ];
+
+
+      const randomTraffic =
+        trafficLevels[Math.floor(Math.random() * trafficLevels.length)];
+
+
+      trafficStatus.innerHTML = randomTraffic.text;
+
+      trafficStatus.className =
+        'traffic-status ' + randomTraffic.className;
+
+
+      safetyText.innerHTML = `
+        🌙 Suggested safer route for night travel:<br><br>
+
+        • Use well-lit terminals<br>
+        • Avoid isolated streets<br>
+        • Ride in busy transport areas<br>
+        • Estimated safer arrival time: 9:15 PM
+      `;
+    }
+
+
+    function saveRoute() {
+
+      const route =
+        document.getElementById('routeText').innerText;
+
+      localStorage.setItem('savedRoute', route);
+
+      alert('Route Saved Successfully!');
+    }
+
+
+    function printRoute() {
+      window.print();
+    }
+
+  </script>
+
+</body>
+
+</html>
